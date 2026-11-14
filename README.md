@@ -1,6 +1,6 @@
 # SQL Project Portfolio
 
-Welcome to my SQL Project Portfolio! This repository showcases a collection of SQL-based projects I've worked on, demonstrating my skills across the full range of skills a data professional uses day to day — from basic filtering and aggregation through advanced window functions, query optimization, and database design. Every project is self-contained, with its own dataset context, SQL scripts, and a short write-up of the questions it answers.
+Welcome to my SQL Project Portfolio! This repository showcases a collection of SQL-based projects I've worked on, demonstrating my skills across the full range of skills a data professional uses day to day, from basic filtering and aggregation through advanced window functions, query optimization, and database design. Every project is self-contained, with its own dataset context, SQL scripts, and a short write-up of the questions it answers.
 
 
 ## How to Use This Repository
