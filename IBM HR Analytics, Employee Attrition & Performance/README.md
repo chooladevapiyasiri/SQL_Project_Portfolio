@@ -26,7 +26,11 @@ The database, **`HR_Analytics`**, centers on a primary employee table and a stag
 
 Baseline row/null checks and staged tenure records verify data completeness before running comparative analyses.
 
-![Baseline Data Validation Query Output](Images/1.png)
+<p align="center">
+  <img src="Images/1.png" alt="Baseline Data Validation Query Output" width="750">
+  <br>
+  <em>Baseline Data Validation Query Output</em>
+</p>
 
 ![TenureStaging Query Output](Images/2.png)
 
