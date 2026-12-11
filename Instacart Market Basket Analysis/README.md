@@ -132,4 +132,4 @@ An interactive Power BI dashboard complements the SQL queries by presenting bask
 
 ## Conclusion
 
-This project demonstrates an end-to-end SQL and Power BI market basket analysis workflow—moving from row-count validation and basket size profiling to consecutive reorder streaks, product tiering, purchase cadence, customer quartile segmentation, and support/lift co-purchase scoring to inform assortment, retention, and cross-selling strategy.
+This project demonstrates an end-to-end SQL and Power BI market basket analysis workflow, moving from row-count validation and basket size profiling to consecutive reorder streaks, product tiering, purchase cadence, customer quartile segmentation, and support/lift co-purchase scoring to inform assortment, retention, and cross-selling strategy.
