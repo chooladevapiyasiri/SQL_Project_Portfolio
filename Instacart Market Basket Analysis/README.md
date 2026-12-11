@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This project analyses Instacart grocery ordering patterns, basket sizes, repeat purchasing behavior, reorder streaks, product co-occurrence, customer segmentation, and purchase cadence using SQL and an interactive Power BI dashboard. By combining order-product transaction records with product, aisle, and department metadata, the analysis surfaces basket size distributions, peak ordering windows, habitual vs. trial products, consecutive reorder streaks, high-lift item affinities, RFM-style customer quartiles, and replenishment intervals to support merchandising, bundling, and retention decisions.
+This project analyses Instacart grocery ordering patterns, basket sizes, repeat purchasing behavior, reorder streaks, product co-occurrence, customer segmentation, and purchase cadence using the competition dataset (anonymized sample of over 3 million grocery orders from more than 200,000 users) across SQL and an interactive Power BI dashboard. By combining order-product transaction records with order timing and product, aisle, and department metadata, the analysis surfaces basket size distributions, peak ordering windows, habitual vs. trial products, consecutive reorder streaks, high-lift item affinities, RFM-style customer quartiles, and replenishment intervals to support merchandising, bundling, and retention decisions.
 
 **Live Dashboard:** [View the interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiZDkyMmEzODMtZTljNC00ODI3LTllZmItYzdiOTRmNTY5NmE4IiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D)
 
@@ -21,11 +21,16 @@ This project analyses Instacart grocery ordering patterns, basket sizes, repeat 
 
 ## Overview of the Data
 
-The analysis works across Instacart order, order-product (`prior` and `train`), product, aisle, and department tables to examine basket composition, repeat ordering cadence, customer behavior, and cross-selling relationships:
+The dataset is an anonymized sample of **over 3 million grocery orders** from **more than 200,000 Instacart users**, capturing the sequence of products purchased in each order, the day of week and hour the order was placed, and a relative measure of time between orders (`days_since_prior_order`). It comes as **6 CSV files** forming the relational schema:
 
-- **Order-Product Tables (`prior` & `train`)** — transaction line items linking orders and products, unified after validating baseline row counts (`32,434,489` prior rows + `1,384,617` train rows = `33,819,106` combined rows before unioning)
-- **Orders & Timing Attributes** — order-level basket counts along with ordering day (`order_dow`), hour (`order_hour_of_day`), and days since prior order metadata
-- **Product, Aisle & Department Catalog** — product identifiers and names (`product_id`, `product_name`) mapped to aisles (`aisle`) and departments (`department`)
+| Table | Contents |
+| :--- | :--- |
+| `orders.csv` | One row per order: `user_id`, `order_number`, `order_dow`, `order_hour_of_day`, `days_since_prior_order` |
+| `order_products__prior.csv` | Line items for all historical orders: `order_id`, `product_id`, `add_to_cart_order`, `reordered` |
+| `order_products__train.csv` | Line items for the "most recent order" per user (use as your holdout/train set) |
+| `products.csv` | `product_id`, `product_name`, `aisle_id`, `department_id` |
+| `aisles.csv` | `aisle_id`, `aisle` name |
+| `departments.csv` | `department_id`, `department` name |
 
 <p align="center">
   <img src="Images/1.png" alt="Row count in prior and train order-product tables before unioning" width="750">
