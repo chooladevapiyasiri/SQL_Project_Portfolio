@@ -32,7 +32,11 @@ Baseline row/null checks and staged tenure records verify data completeness befo
   <em>Baseline Data Validation Query Output</em>
 </p>
 
-![TenureStaging Query Output](Images/2.png)
+<p align="center">
+  <img src="Images/2.png" alt="TenureStaging Query Output" width="750">
+  <br>
+  <em>TenureStaging Query Output</em>
+</p>
 
 ## Database Design & Analytical Views
 
@@ -48,13 +52,29 @@ Five SQL views sit on top of the base table to simplify BI reporting and pre-com
 
 Key query and view outputs illustrating attrition by tenure, pay equity bands, gender pay gaps, and promotion stagnation:
 
-![Attrition by Department and Tenure Output](Images/3.png)
+<p align="center">
+  <img src="Images/3.png" alt="Attrition by Department and Tenure Output" width="750">
+  <br>
+  <em>Attrition by Department and Tenure Output</em>
+</p>
 
-![Compensation Equity and Pay Band Output](Images/4.png)
+<p align="center">
+  <img src="Images/4.png" alt="Compensation Equity and Pay Band Output" width="750">
+  <br>
+  <em>Compensation Equity and Pay Band Output</em>
+</p>
 
-![Gender Pay Gap by Job Role Output](Images/5.png)
+<p align="center">
+  <img src="Images/5.png" alt="Gender Pay Gap by Job Role Output" width="750">
+  <br>
+  <em>Gender Pay Gap by Job Role Output</em>
+</p>
 
-![Promotion Velocity and Stagnation Rank Output](Images/6.png)
+<p align="center">
+  <img src="Images/6.png" alt="Promotion Velocity and Stagnation Rank Output" width="750">
+  <br>
+  <em>Promotion Velocity and Stagnation Rank Output</em>
+</p>
 
 ## Power BI Dashboard
 
