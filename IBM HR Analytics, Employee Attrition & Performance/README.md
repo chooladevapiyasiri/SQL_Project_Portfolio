@@ -26,9 +26,9 @@ The database, **`HR_Analytics`**, centers on a primary employee table and a stag
 
 Baseline row/null checks and staged tenure records verify data completeness before running comparative analyses.
 
-![Baseline Data Validation Query Output](images/1.png)
+![Baseline Data Validation Query Output](Images/1.png)
 
-![TenureStaging Query Output](images/2.png)
+![TenureStaging Query Output](Images/2.png)
 
 ## Database Design & Analytical Views
 
@@ -44,13 +44,13 @@ Five SQL views sit on top of the base table to simplify BI reporting and pre-com
 
 Key query and view outputs illustrating attrition by tenure, pay equity bands, gender pay gaps, and promotion stagnation:
 
-![Attrition by Department and Tenure Output](images/3.png)
+![Attrition by Department and Tenure Output](Images/3.png)
 
-![Compensation Equity and Pay Band Output](images/4.png)
+![Compensation Equity and Pay Band Output](Images/4.png)
 
-![Gender Pay Gap by Job Role Output](images/5.png)
+![Gender Pay Gap by Job Role Output](Images/5.png)
 
-![Promotion Velocity and Stagnation Rank Output](images/6.png)
+![Promotion Velocity and Stagnation Rank Output](Images/6.png)
 
 ## Power BI Dashboard
 
