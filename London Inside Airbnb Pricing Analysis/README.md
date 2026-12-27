@@ -24,7 +24,7 @@ The database, **`InsideAirbnbAnalytics`**, is built around raw/staged CSV import
 - **`dbo.tbl_neighbourhood_saturation`** — materialized supply and risk table (`total_listings`, `priced_listings`, `unpriced_listings`, `pct_unpriced`, `pct_entire_home`, `avg_listings_per_neighbourhood`, `saturation_index`, `saturation_flag`)
 - **`dbo.tbl_host_cohort_retention`** — materialized host review-activity cohort table (`cohort_month`, `cohort_hosts`, `months_since_first_review`, `active_hosts`, `retention_rate`)
 
-> **Data Notes:** In the London snapshot, **59,905 of 91,954 listings (65%)** had a usable positive price for pricing views, and `host_since` was unpopulated—so cohorts reflect **host review-activity retention** (first recorded review month), not confirmed host retention.
+> **Data Notes:** In the London snapshot, **59,905 of 91,954 listings (65%)** had a usable positive price for pricing views, and `host_since` was unpopulated, so cohorts reflect **host review-activity retention** (first recorded review month), not confirmed host retention.
 
 ## Database Design & Analytical Views
 
