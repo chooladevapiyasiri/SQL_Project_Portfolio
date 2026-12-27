@@ -33,7 +33,7 @@ Core views and reporting tables sit on top of the staged data to simplify BI con
 - **`dbo.vw_listings_clean`** — Cleaned Listing View: standardizes `is_superhost`, parses currency strings into `DECIMAL(10,2)` prices, derives `reviews_per_month` from trailing 12-month reviews, and computes `estimated_booked_nights` (`365 - availability_365`).
 
 <p align="center">
-  <img src="Images/1.png" alt="Cleaned Listing View Output" width="750">
+  <img src="Images/01.png" alt="Cleaned Listing View Output" width="750">
   <br>
   <em>Cleaned Listing View (dbo.vw_listings_clean)</em>
 </p>
@@ -41,7 +41,7 @@ Core views and reporting tables sit on top of the staged data to simplify BI con
 - **`dbo.vw_price_percentile_by_neighbourhood`** — Neighbourhood Price Position View: computes `PERCENT_RANK()`, `NTILE(4)` quartiles, median variance (`PERCENTILE_CONT`), neighbourhood average price, and `ROW_NUMBER()` rankings within each neighbourhood.
 
 <p align="center">
-  <img src="Images/2.png" alt="Price Position Within Each Neighbourhood Output" width="750">
+  <img src="Images/02.png" alt="Price Position Within Each Neighbourhood Output" width="750">
   <br>
   <em>Price Position Within Each Neighbourhood (dbo.vw_price_percentile_by_neighbourhood)</em>
 </p>
@@ -49,7 +49,7 @@ Core views and reporting tables sit on top of the staged data to simplify BI con
 - **`dbo.tbl_neighbourhood_kpis`** — Neighbourhood KPI Summary: aggregates listing counts, average/median prices, superhost rates, average booked nights, and city supply share into one row per neighbourhood.
 
 <p align="center">
-  <img src="Images/3.png" alt="Neighbourhood KPI Summary Output" width="750">
+  <img src="Images/03.png" alt="Neighbourhood KPI Summary Output" width="750">
   <br>
   <em>Neighbourhood KPI Summary (dbo.tbl_neighbourhood_kpis)</em>
 </p>
@@ -57,7 +57,7 @@ Core views and reporting tables sit on top of the staged data to simplify BI con
 - **`dbo.vw_listings_all` & `dbo.tbl_neighbourhood_saturation`** — Supply & Saturation Analysis: retains unpriced listings to calculate `pct_unpriced`, `pct_entire_home`, `saturation_index`, and `saturation_flag` (`High saturation risk`, `Above average`, `Below average`).
 
 <p align="center">
-  <img src="Images/4.png" alt="Neighbourhood Saturation Results Output" width="750">
+  <img src="Images/04.png" alt="Neighbourhood Saturation Results Output" width="750">
   <br>
   <em>Neighbourhood Saturation Results (dbo.tbl_neighbourhood_saturation)</em>
 </p>
@@ -65,13 +65,13 @@ Core views and reporting tables sit on top of the staged data to simplify BI con
 - **`dbo.tbl_host_cohort_retention`** — Host Review-Activity Cohorts: groups hosts by their first review month and measures active-host share across subsequent months (validated at 100% in month 0).
 
 <p align="center">
-  <img src="Images/5.png" alt="Cohort Baseline Month-0 Validation Output" width="750">
+  <img src="Images/05.png" alt="Cohort Baseline Month-0 Validation Output" width="750">
   <br>
   <em>Cohort Baseline Validation — Month-0 Activity Rate</em>
 </p>
 
 <p align="center">
-  <img src="Images/6.png" alt="Example Cohort Retention Reporting Query Output" width="750">
+  <img src="Images/06.png" alt="Example Cohort Retention Reporting Query Output" width="750">
   <br>
   <em>Example Cohort Retention Query (2026-01-01 Cohort)</em>
 </p>
