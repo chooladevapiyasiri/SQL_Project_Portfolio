@@ -528,7 +528,7 @@ WHERE cohort_month = '2026-01-01'
 ORDER BY months_since_first_review;
 GO
     
-============================================================================
+-- ============================================================================
 -- 8. BI-READY EXPORT VIEW
 --    Combine cleaned listing details, neighbourhood price-position measures
 --    and saturation indicators into one view for Power BI or Tableau.
