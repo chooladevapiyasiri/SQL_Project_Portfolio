@@ -4,7 +4,7 @@
 
 This project analyses workforce retention, compensation equity, promotion velocity, and employee performance by setting up a Microsoft SQL Server (`HR_Analytics`) analytical schema and building an interactive Power BI dashboard on top of it. Staged employee records, analytical queries, and SQL reporting views pre-compute attrition rates, peer and gender pay comparisons, and promotion benchmarks, giving HR and leadership a single, queryable source of truth across headcount stability, pay fairness, and career progression.
 
-**Live Dashboard:** [View the interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiM2IwNjZmNjAtYjVjYy00YmQxLWFjMDItNWY0MzZjODU0MDU4IiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D)
+**Live Dashboard:** [View the interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiZTkwZjA1NTEtYjJkMS00N2FhLWI4NGItOGY2NjNhZDEwZDEyIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D)
 
 ## Project Objectives
 
