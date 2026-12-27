@@ -92,7 +92,7 @@ GO
 
 -- Note: Loads UTF-8 CSV data with quoted commas into dbo.raw_listings and records pre-clean counts.
 BULK INSERT dbo.raw_listings
-FROM 'E:\02- My Portfolio Work\2- SQL Work\SQL Server\Inside Airbnb — Geospatial & Pricing Analytics London\listings.csv\listings_trimmed.csv'   -- change to your path
+FROM 'E:\02- My Portfolio Work\2- SQL Work\SQL Server\Inside Airbnb â€” Geospatial & Pricing Analytics London\listings.csv\listings_trimmed.csv'   -- change to your path
 WITH (
     FORMAT          = 'CSV',      
     FIELDQUOTE      = '"',
@@ -173,7 +173,7 @@ review_date NVARCHAR(50));
 
 -- Import the review summary CSV into the raw landing table.
 BULK INSERT dbo.raw_reviews
-FROM 'E:\02- My Portfolio Work\2- SQL Work\SQL Server\Inside Airbnb — Geospatial & Pricing Analytics London\reviews_summary.csv'
+FROM 'E:\02- My Portfolio Work\2- SQL Work\SQL Server\Inside Airbnb â€” Geospatial & Pricing Analytics London\reviews_summary.csv'
 WITH (
 FORMAT='CSV', 
 FIRSTROW=2, 
@@ -241,7 +241,7 @@ WHERE TRY_CAST(REPLACE(REPLACE(price, '$', ''), ',', '')  AS DECIMAL(10,2)) IS N
   AND TRY_CAST(REPLACE(REPLACE(price, '$', ''), ',', '')  AS DECIMAL(10,2)) > 0;
 GO
 
--- The London snapshot has no populated host_since field, so cohorts are defined by each host’s first received review 
+-- The London snapshot has no populated host_since field, so cohorts are defined by each hostâ€™s first received review 
 -- (first-activity cohort). Hosts with no reviews are excluded.
 
 -- Review the cleaned listing records.
@@ -526,7 +526,8 @@ SELECT
 FROM dbo.tbl_host_cohort_retention
 WHERE cohort_month = '2026-01-01'
 ORDER BY months_since_first_review;
-
+GO
+    
 ============================================================================
 -- 8. BI-READY EXPORT VIEW
 --    Combine cleaned listing details, neighbourhood price-position measures
