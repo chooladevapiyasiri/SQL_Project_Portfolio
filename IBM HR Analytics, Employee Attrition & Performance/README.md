@@ -53,7 +53,7 @@ Five SQL views sit on top of the base table to simplify BI reporting and pre-com
 Key query and view outputs illustrating attrition by tenure, pay equity bands, gender pay gaps, and promotion stagnation:
 
 <p align="center">
-  <img src="Images/3.png" alt="Attrition by Department and Tenure Output" width="750">
+  <img src="Images/03.png" alt="Attrition by Department and Tenure Output" width="750">
   <br>
   <em>Attrition by Department and Tenure Output</em>
 </p>
