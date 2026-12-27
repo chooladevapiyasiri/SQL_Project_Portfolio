@@ -15,15 +15,14 @@
 
 -- Drop existing views and tables in dependency order to allow the script
 -- to be executed again without object conflicts.
-DROP VIEW IF EXISTS dbo.vw_promotion_velocity;
-DROP VIEW IF EXISTS dbo.vw_gender_pay_gap;
-DROP VIEW IF EXISTS dbo.vw_compensation_equity;
-DROP VIEW IF EXISTS dbo.vw_attrition_department_tenure;
-DROP VIEW IF EXISTS dbo.vw_attrition_by_tenure;
+DROP VIEW IF EXISTS dbo.vw_PromotionVelocity;
+DROP VIEW IF EXISTS dbo.vw_GenderPayGap;
+DROP VIEW IF EXISTS dbo.vw_CompensationEquity;
+DROP VIEW IF EXISTS dbo.vw_AttritionDepartmentTenure;
+DROP VIEW IF EXISTS dbo.vw_AttritionByTenure;
 DROP TABLE IF EXISTS dbo.TenureStaging;
 DROP TABLE IF EXISTS dbo.HR_Employee_Attrition;
 GO
-
 
 IF DB_ID(N'hr_Analytics') IS NULL
 BEGIN
@@ -73,7 +72,7 @@ CREATE TABLE HR_Employee_Attrition (
 );
 
 -- ============================================================================
--- SECTION 2: DATA VALIDATION, DEDUPLICATION & STAGING
+-- SECTION 2: DATA VALIDATION & STAGING
 -- ============================================================================ 
 
 -- Check baseline row count and null count across key analytical fields before cleaning
@@ -152,8 +151,8 @@ SELECT
               AND Attrition = 'Yes' THEN 1 ELSE 0 END) AS Attr_3_5yrs,
     SUM(CASE WHEN TenureBucket = '6-10 yrs (Established)'
               AND Attrition = 'Yes' THEN 1 ELSE 0 END) AS Attr_6_10yrs,
-    SUM(CASE WHEN TenureBucket = '10+ yrs (Veteran)'
-              AND Attrition = 'Yes' THEN 1 ELSE 0 END) AS Attr_10plus_yrs
+    SUM(CASE WHEN TenureBucket = '11+ yrs (Veteran)'
+              AND Attrition = 'Yes' THEN 1 ELSE 0 END) AS Attr_11plus_yrs
 FROM TenureStaging
 GROUP BY Department;
 GO
