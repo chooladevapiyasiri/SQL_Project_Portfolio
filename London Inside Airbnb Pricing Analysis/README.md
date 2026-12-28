@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This project analyses London Airbnb supply, pricing, neighbourhood benchmarks, housing saturation, and host review-activity cohorts by building a Microsoft SQL Server (`InsideAirbnbAnalytics`) analytics pipeline and BI-ready reporting layer. Staging tables, data-quality checks, window-function pricing views, and materialized summary tables turn raw Inside Airbnb CSV exports into a single source of truth for Power BI or Tableau.
+This project analyses London Airbnb supply, pricing, neighbourhood benchmarks, housing saturation, and host review-activity cohorts by building a Microsoft SQL Server (`InsideAirbnbAnalytics`) analytics pipeline and BI-ready reporting layer. Staging tables, data-quality checks, window-function pricing views, materialized summary tables, and an Excel analytics dashboard turn raw Inside Airbnb CSV exports into a single source of truth for Excel, Power BI, or Tableau.
 
 ## Project Objectives
 
@@ -12,7 +12,7 @@ This project analyses London Airbnb supply, pricing, neighbourhood benchmarks, h
 - Aggregate neighbourhood KPIs (supply, average/median price, superhost share, booked nights, and share of city supply)
 - Measure neighbourhood saturation and flag high-risk entire-home supply concentrations
 - Track host review-activity cohorts using first-review months as a proxy when `host_since` is unpopulated
-- Expose a flattened reporting view (`dbo.vw_bi_main_fact`) for Power BI and Tableau
+- Expose a flattened reporting view (`dbo.vw_bi_main_fact`) and Excel dashboard for Power BI, Tableau, and stakeholder reporting
 
 ## Overview of the Data
 
@@ -76,22 +76,30 @@ Core views and reporting tables sit on top of the staged data to simplify BI con
   <em>Example Cohort Retention Query (2026-01-01 Cohort)</em>
 </p>
 
-- **`dbo.vw_bi_main_fact`** — BI Export View: joins cleaned listings, neighbourhood price percentiles, and saturation flags into a single fact view for Power BI or Tableau.
+- **`dbo.vw_bi_main_fact`** — BI Export View: joins cleaned listings, neighbourhood price percentiles, and saturation flags into a single fact view for Power BI, Tableau, or Excel.
 
-## Power BI / Tableau Reporting
+## Excel Dashboard & Reporting
 
-The pipeline is designed to feed interactive BI dashboards using `dbo.vw_bi_main_fact` alongside the materialized summary tables:
+An interactive Excel dashboard (**Inside Airbnb London | Advanced Analytics Dashboard**) connects live formulas and dropdown filters (`Room Type`, `Superhost`, `Price Band`) to the SQL Server pipeline outputs:
 
-- **Pricing & Geo Benchmarks:** Map listing prices, room types, quartiles, and variance vs. neighbourhood median across London boroughs
-- **Supply & Saturation Risk:** Compare total vs. priced listings, dormant/unpriced share, and entire-home saturation flags
-- **Host Review Cohorts:** Track monthly review-activity retention curves across acquisition cohorts
+<p align="center">
+  <img src="Images/Inside_Airbnb_London_Dashboard.png" alt="Inside Airbnb London Excel Dashboard" width="750">
+  <br>
+  <em>Inside Airbnb London — Advanced Analytics Dashboard (Excel)</em>
+</p>
+
+- **Executive KPI Cards:** Tracks **59,905** total priced listings, **£248.35** average price, **25.0%** superhost rate, and **142.9** estimated booked nights
+- **Pricing & Room-Type Breakdown:** Highlights Top 10 neighbourhoods by median price (led by Westminster at $282) alongside listing counts and average prices by room type (`Entire Home/Apt`, `Private Room`, `Shared Room`, `Hotel Room`)
+- **Supply vs. Price & Saturation Leaderboard:** Plots borough supply against median price and ranks top saturation markets (Westminster, Kensington and Chelsea, Tower Hamlets, Hackney, Camden)
+- **Host Review-Activity Cohort Heatmap:** Visualizes monthly review-activity retention across 2025 cohorts from Month 0 to Month 12
+- **Geospatial Borough Map & Explorer:** Embeds a London listing density/price heatmap preview with a link to the interactive Kepler.gl map
 
 ## Tech Stack
 
 - **Database:** Microsoft SQL Server (T-SQL)
 - **Concepts:** `BULK INSERT`, `TRY_CAST` / `NULLIF` staging, idempotent `DROP ... IF EXISTS`, CTEs, window functions (`PERCENT_RANK`, `NTILE`, `PERCENTILE_CONT`, `AVG ... OVER`, `ROW_NUMBER`), cohort `DATEDIFF(MONTH, ...)` analysis, materialized summary tables, and BI reporting views
-- **Visualization:** Power BI / Tableau (connected to `dbo.vw_bi_main_fact` and summary tables)
+- **Visualization:** Microsoft Excel (formula-connected dashboard, dropdown filters, cohort heatmap, scatter/bar visuals), Kepler.gl, and Power BI / Tableau (connected to `dbo.vw_bi_main_fact` and summary tables)
 
 ## Conclusion
 
-This project demonstrates an end-to-end SQL Server geospatial and pricing analytics workflow—moving from UTF-8 CSV ingestion and price-quality auditing to neighbourhood percentile benchmarking, saturation risk flagging, host review-activity cohorts, and a BI-ready fact view to support pricing, supply, and market-health decisions.
+This project demonstrates an end-to-end SQL Server geospatial and pricing analytics workflow—moving from UTF-8 CSV ingestion and price-quality auditing to neighbourhood percentile benchmarking, saturation risk flagging, host review-activity cohorts, and an Excel/BI reporting layer to support pricing, supply, and market-health decisions.
