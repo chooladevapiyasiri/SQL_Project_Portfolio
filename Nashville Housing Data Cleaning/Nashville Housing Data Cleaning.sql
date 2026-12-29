@@ -4,7 +4,7 @@
  *                 runs summary checks, and exposes a cleaned BI view.
  * Author & Date:  Chooladeva Piyasiri | Updated: December 27, 2026
  * Dependencies:   Raw housing CSV/staging dataset loaded into dbo.housing_data
- *                 (run sections in order: Setup -> Cleaning -> Analysis -> Views).
+ *                 (run sections in order: Setup -> Cleaning).
  * SQL Dialect:    Microsoft SQL Server (T-SQL)
  * ============================================================================ */
 
