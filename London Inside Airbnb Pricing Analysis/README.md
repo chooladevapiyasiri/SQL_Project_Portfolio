@@ -83,7 +83,7 @@ Core views and reporting tables sit on top of the staged data to simplify BI con
 An interactive Excel dashboard (**Inside Airbnb London | Advanced Analytics Dashboard**) connects live formulas and dropdown filters (`Room Type`, `Superhost`, `Price Band`) to the SQL Server pipeline outputs:
 
 <p align="center">
-  <img src="Images/Inside_Airbnb_London_Dashboard.png" alt="Inside Airbnb London Excel Dashboard" width="750">
+  <img src="Images/Inside_Airbnb_London_Dashboard_Image.png" alt="Inside Airbnb London Excel Dashboard" width="750">
   <br>
   <em>Inside Airbnb London — Advanced Analytics Dashboard (Excel)</em>
 </p>
