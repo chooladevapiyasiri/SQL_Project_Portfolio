@@ -14,7 +14,7 @@ Welcome to my SQL Project Portfolio! This repository showcases a collection of S
 
 **Chooladeva Piyasiri**
 
-Data Analyst | MSc Big Data Analytics
+Data Analyst | Business Intelligence & Analytics
 
 📧 chooladeva.lp@gmail.com
 
