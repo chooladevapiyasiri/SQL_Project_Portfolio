@@ -1,7 +1,7 @@
 /* ============================================================================
  * Script Purpose: Creates the HousingData schema, validates and cleans raw
  *                 property sales records (dates, addresses, flags, duplicates),
- *                 runs summary checks, and exposes a cleaned BI view.
+ *                 runs summary checks.
  * Author & Date:  Chooladeva Piyasiri | Updated: December 27, 2026
  * Dependencies:   Raw housing CSV/staging dataset loaded into dbo.housing_data
  *                 (run sections in order: Setup -> Cleaning).
