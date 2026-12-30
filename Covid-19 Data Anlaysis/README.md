@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This project analyses global and country-level COVID-19 trends — cases, case fatality rates, population infection and mortality impacts, continental summaries, and rolling vaccination progress — using Microsoft SQL Server (T-SQL) on top of the `covid_portfolio_db` database. Queries filter out aggregate rows where appropriate, guard against division by zero, and use CTEs with window functions to track cumulative vaccination coverage over time.
+This project analyses global and country-level COVID-19 trends, cases, case fatality rates, population infection and mortality impacts, continental summaries, and rolling vaccination progress, using Microsoft SQL Server (T-SQL) on top of the `covid_portfolio_db` database. Queries filter out aggregate rows where appropriate, guard against division by zero, and use CTEs with window functions to track cumulative vaccination coverage over time.
 
 ## Project Objectives
 
