@@ -73,4 +73,4 @@ Uses a `PopulationVaccinated` CTE with `SUM(TRY_CAST(... AS BIGINT)) OVER (PARTI
 
 ## Conclusion
 
-This project demonstrates practical T-SQL exploratory and comparative analytics—combining careful null/region filtering, safe type casting, regional rollups, and window-based vaccination tracking into a repeatable SQL workflow.
+This project demonstrates practical T-SQL exploratory and comparative analytics, combining careful null/region filtering, safe type casting, regional rollups, and window-based vaccination tracking into a repeatable SQL workflow.
